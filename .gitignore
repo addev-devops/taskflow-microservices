@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+
+# Testing
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Secrets
+secrets/
+!secrets/*.example.txt
+
+# Logs
+*.log
+
+# Operating systems
+.DS_Store
+Thumbs.db
