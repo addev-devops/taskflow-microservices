@@ -25,6 +25,7 @@ export class PrismaService
 
   async onModuleInit() {
     await this.$connect();
+    await this.$queryRaw`SELECT 1`;
   }
 
   async onModuleDestroy() {
