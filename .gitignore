@@ -24,4 +24,4 @@ secrets/
 Thumbs.db
 
 # Prisma generated clients
-**/src/generated/
+**/src/generated/prisma/
