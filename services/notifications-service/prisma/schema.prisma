@@ -7,3 +7,30 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum NotificationType {
+  TASK_CREATED
+  TASK_ASSIGNED
+  TASK_COMPLETED
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model Notification {
+  id          String             @id @default(uuid()) @db.Uuid
+  recipientId String             @map("recipient_id") @db.Uuid
+  type        NotificationType
+  title       String
+  message     String
+  status      NotificationStatus @default(PENDING)
+  readAt      DateTime?          @map("read_at")
+  sentAt      DateTime?          @map("sent_at")
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  @@index([recipientId])
+  @@map("notifications")
+}
