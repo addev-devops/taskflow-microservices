@@ -31,6 +31,9 @@ services:
       DATABASE_URL: "postgresql://users_user:${USERS_DB_PASSWORD}@postgres:5432/users_db?schema=public"
     ports:
       - "127.0.0.1:3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
   tasks:
     build:
       context: ./services/tasks-service
@@ -42,6 +45,9 @@ services:
       DATABASE_URL: "postgresql://tasks_user:${TASKS_DB_PASSWORD}@postgres:5432/tasks_db?schema=public"
     ports:
       - "127.0.0.1:3002:3002"
+    depends_on:
+      postgres:
+        condition: service_healthy
   notifications:
     build:
       context: ./services/notifications-service
@@ -53,6 +59,9 @@ services:
       DATABASE_URL: "postgresql://notifications_user:${NOTIFICATIONS_DB_PASSWORD}@postgres:5432/notifications_db?schema=public"
     ports:
       - "127.0.0.1:3003:3003"
+    depends_on:
+      postgres:
+        condition: service_healthy
 volumes:
   postgres-data:
     external: true
