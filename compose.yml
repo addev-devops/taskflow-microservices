@@ -19,6 +19,9 @@ services:
       dockerfile: Dockerfile
     image: taskflow-users:1.0.0
     container_name: taskflow-users
+    environment:
+      PORT: 3001
+      DATABASE_URL: "postgresql://users_user:${USERS_DB_PASSWORD}@postgres:5432/users_db?schema=public"
     ports:
       - "127.0.0.1:3001:3001"
   tasks:
@@ -27,6 +30,9 @@ services:
       dockerfile: Dockerfile
     image: taskflow-tasks:1.0.0
     container_name: taskflow-tasks
+    environment:
+      PORT: 3002
+      DATABASE_URL: "postgresql://tasks_user:${TASKS_DB_PASSWORD}@postgres:5432/tasks_db?schema=public"
     ports:
       - "127.0.0.1:3002:3002"
   notifications:
@@ -35,6 +41,9 @@ services:
       dockerfile: Dockerfile
     image: taskflow-notifications:1.0.0
     container_name: taskflow-notifications
+    environment:
+      PORT: 3003
+      DATABASE_URL: "postgresql://notifications_user:${NOTIFICATIONS_DB_PASSWORD}@postgres:5432/notifications_db?schema=public"
     ports:
       - "127.0.0.1:3003:3003"
 volumes:
