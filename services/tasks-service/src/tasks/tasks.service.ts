@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, UnprocessableEntityException } from '@nestjs/common';
 
 import { PrismaService } from '../prisma/prisma.service.js';
 import { Prisma } from '../generated/prisma/client.js';
@@ -8,11 +8,36 @@ import { UpdateTaskDto } from './dto/update-task.dto.js';
 import { AssignTaskDto } from './dto/assign-task.dto.js';
 import { UpdateTaskStatusDto } from './dto/update-task-status.dto.js';
 
+import { UsersClient } from '../clients/users/users.client.js';
+
 @Injectable()
 export class TasksService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+    private readonly usersClient: UsersClient,
+  ) {}
 
-  create(dto: CreateTaskDto) {
+  private async validateActiveUser(userId: string): Promise<void> {
+    const user = await this.usersClient.findOne(userId);
+
+    if (user.status !== 'ACTIVE') {
+      throw new UnprocessableEntityException(`User ${userId} is not active`);
+    }
+  }
+
+  async create(dto: CreateTaskDto) {
+    const { createdById, assigneeId } = dto;
+
+    const userIds = new Set([createdById]);
+
+    if (assigneeId) {
+      userIds.add(assigneeId);
+    }
+
+    await Promise.all(
+      [...userIds].map((userId) => this.validateActiveUser(userId)),
+    );
+
     return this.prisma.task.create({
       data: {
         ...dto,
