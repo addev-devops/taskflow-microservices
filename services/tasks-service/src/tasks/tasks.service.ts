@@ -25,8 +25,8 @@ export class TasksService {
     }
   }
 
-  async create(dto: CreateTaskDto) {
-    const { createdById, assigneeId } = dto;
+  async create(createTaskDto: CreateTaskDto) {
+    const { createdById, assigneeId } = createTaskDto;
 
     const userIds = new Set([createdById]);
 
@@ -40,8 +40,8 @@ export class TasksService {
 
     return this.prisma.task.create({
       data: {
-        ...dto,
-        dueDate: dto.dueDate ? new Date(dto.dueDate) : undefined,
+        ...createTaskDto,
+        dueDate: createTaskDto.dueDate ? new Date(createTaskDto.dueDate) : undefined,
       },
     });
   }
@@ -93,12 +93,15 @@ export class TasksService {
     }
   }
 
-  async assign(id: string, dto: AssignTaskDto) {
+  async assign(id: string, assignTaskDto: AssignTaskDto) {
     try {
+      await this.findOne(id);
+      await this.validateActiveUser(assignTaskDto.assigneeId);
+
       return await this.prisma.task.update({
         where: { id },
         data: {
-          assigneeId: dto.assigneeId,
+          assigneeId: assignTaskDto.assigneeId,
         },
       });
     } catch (error) {
