@@ -54,6 +54,8 @@ services:
     environment:
       PORT: 3002
       DATABASE_URL: "postgresql://tasks_user:${TASKS_DB_PASSWORD}@postgres:5432/tasks_db?schema=public"
+      USERS_SERVICE_URL: "http://users:3001"
+      USERS_SERVICE_TIMEOUT: 3000
     ports:
       - "127.0.0.1:3002:3002"
     healthcheck:
