@@ -20,6 +20,10 @@ export class TasksService {
   private async validateActiveUser(userId: string): Promise<void> {
     const user = await this.usersClient.findOne(userId);
 
+    if (!user) {
+      throw new UnprocessableEntityException(`User ${userId} does not exist`);
+    }
+
     if (user.status !== 'ACTIVE') {
       throw new UnprocessableEntityException(`User ${userId} is not active`);
     }
